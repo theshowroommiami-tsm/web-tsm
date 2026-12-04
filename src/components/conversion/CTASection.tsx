@@ -1,4 +1,4 @@
-
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/config/business";
@@ -8,9 +8,10 @@ interface CTASectionProps {
   subtitle?: string;
   phoneText?: string;
   className?: string;
+  children?: ReactNode;
 }
 
-const CTASection = ({ title, subtitle, phoneText = `Call ${BUSINESS_PHONE_DISPLAY}`, className = "" }: CTASectionProps) => {
+const CTASection = ({ title, subtitle, phoneText = `Call ${BUSINESS_PHONE_DISPLAY}`, className = "", children }: CTASectionProps) => {
   return (
     <section className={`py-16 ${className}`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -27,6 +28,7 @@ const CTASection = ({ title, subtitle, phoneText = `Call ${BUSINESS_PHONE_DISPLA
             {phoneText}
           </Button>
         </a>
+        {children}
       </div>
     </section>
   );

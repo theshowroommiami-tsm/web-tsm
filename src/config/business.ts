@@ -28,6 +28,12 @@ export const BUSINESS_PHONE_E164 = "+13054198379";
 export const BUSINESS_PHONE_DISPLAY = "305-419-8379";
 export const BUSINESS_PHONE_HREF = `tel:${BUSINESS_PHONE_E164}`;
 
+// Direct collision line. Shown only on the Collision Repair page, next to the business
+// phone and never instead of it. Not for structured data: NAP uses BUSINESS_PHONE_*.
+export const COLLISION_LINE_E164 = "+13053635732";
+export const COLLISION_LINE_DISPLAY = "305-363-5732";
+export const COLLISION_LINE_HREF = `tel:${COLLISION_LINE_E164}`;
+
 export const BUSINESS_ADDRESS = {
   streetAddress: "7820 NW 6th Ct",
   addressLocality: "Miami",
