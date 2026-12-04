@@ -8,6 +8,7 @@ import { pageSEO, pageFAQs, getPageStructuredData } from "@/utils/seo";
 import SocialProof from "@/components/conversion/SocialProof";
 import FAQSection from "@/components/conversion/FAQSection";
 import CTASection from "@/components/conversion/CTASection";
+import CollisionLine from "@/components/conversion/CollisionLine";
 import GoogleReviewBadge from "@/components/conversion/GoogleReviewBadge";
 import FloatingCallButton from "@/components/FloatingCallButton";
 import InsuranceLogosSlider from "@/components/InsuranceLogosSlider";
@@ -67,7 +68,9 @@ const CollisionRepair = () => {
                   </Button>
                 </a>
               </div>
-              
+
+              <CollisionLine className="mb-6" />
+
               <p className="text-neon-cyan text-sm mb-8">
                 Same day estimate • Insurance accepted • 2-5 day completion
               </p>
@@ -127,6 +130,7 @@ const CollisionRepair = () => {
                     Get Your Free Estimate
                   </Button>
                 </a>
+                <CollisionLine className="mt-6" />
               </div>
             </div>
           </section>
@@ -184,7 +188,9 @@ const CollisionRepair = () => {
             title="Ready to Get Your Car Fixed Right?"
             subtitle="Call now for your free estimate. Insurance billing available - you only pay your deductible."
             phoneText={`Get Free Estimate - ${BUSINESS_PHONE_DISPLAY}`}
-          />
+          >
+            <CollisionLine className="mt-6" />
+          </CTASection>
 
           {/* Repair Authorization Form Section */}
           <section className="py-16 miami-bg" aria-labelledby="authorization-form">
@@ -248,7 +254,9 @@ const CollisionRepair = () => {
             title="Don't Let Insurance Companies Delay Your Repair"
             subtitle="Call now for immediate assistance. We handle everything - from paperwork to final delivery. Your car will look better than before the accident, guaranteed."
             phoneText={`Call ${BUSINESS_PHONE_DISPLAY} Now`}
-          />
+          >
+            <CollisionLine className="mt-6" />
+          </CTASection>
 
           <div className="text-center pb-12">
             <GoogleReviewBadge variant="discreet" />
