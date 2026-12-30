@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
         <div className="max-w-4xl mx-auto">
           <div className="bg-black/50 backdrop-blur-sm border border-neon-purple/30 rounded-lg p-8 neon-border">
             <p className="text-sm text-neon-cyan mb-8 font-medium">
-              Effective Date: October 26, 2026 · Last Updated: November 1, 2026
+              Effective Date: October 26, 2026 · Last Updated: December 29, 2026
             </p>
 
             <div className="space-y-8 text-gray-300 leading-relaxed">
@@ -65,6 +65,9 @@ const PrivacyPolicy = () => {
                 </ul>
                 <p className="mt-4">
                   <strong className="text-white">Custom Builds estimate requests.</strong> If you submit the Request a Custom Build Estimate form, we collect your name, phone number, and email address; your vehicle's make, model, and year; your city or ZIP code; the service you are interested in and a description of your project; optionally, your approximate budget and timeline; and up to 3 photos that you choose to attach. We also record where your visit came from: campaign (UTM) parameters, the type and value of the Google click identifier (gclid, gbraid, or wbraid), the page you landed on, and the website that referred you. We use this information to respond to your request and to follow up with you about it, and our team is notified of each request by email. Photos can show license plates, addresses, or people; please do not upload documents or other people's personal information. For where this information is stored, who can access it, and how long we keep it, see Sections 4, 10, and 12.
+                </p>
+                <p className="mt-4">
+                  <strong className="text-white">Contact and exotic rental requests.</strong> If you submit our contact form, we collect your name, phone number, email address, the service you need, and your message. If you submit our exotic rental request form, we collect your name, phone number, email address, the vehicle you prefer, your rental dates, your delivery or pickup location, and any special requests. Both forms also record whether you agreed to receive text messages and where your visit came from: campaign (UTM) parameters, the type and value of the Google click identifier (gclid, gbraid, or wbraid), and the page you landed on. We use this information to respond to your request and to follow up with you about it, and our team is notified of each request by email. These forms do not ask for your driver's license; for a rental, we ask for it when we confirm the booking.
                 </p>
               </div>
 
@@ -101,7 +104,7 @@ const PrivacyPolicy = () => {
                   <li>Payment processors, to complete transactions;</li>
                   <li>Google (Google Analytics, Google Ads, Google Tag Manager, and Google Workspace), for website analytics, advertising, and measuring calls from our ads (see Section 12), and, through Google Workspace, for storing the requests you send through our Custom Builds form (Google acts as our service provider for that storage);</li>
                   <li>RingCentral, our telephony provider, for phone service and call recording (see Section 6);</li>
-                  <li>JotForm, for our repair authorization form;</li>
+                  <li>JotForm, for our repair authorization form, contact form, exotic rental request form, and financing application form;</li>
                   <li>Netlify, for hosting our website and processing our Custom Builds form;</li>
                   <li>Cloudflare, for the security check (Turnstile) on our Custom Builds form and for the private storage of the photos you attach to it;</li>
                   <li>Legal or regulatory authorities, where required by law, subpoena, or court order;</li>
@@ -109,6 +112,9 @@ const PrivacyPolicy = () => {
                 </ul>
                 <p className="mb-4">
                   When you complete our repair authorization form on JotForm, a submission ID is passed to our confirmation page and removed from the page address before any analytics or advertising tag runs. The content of the form is not sent to Google.
+                </p>
+                <p className="mb-4">
+                  When you submit our contact form or our exotic rental request form, the request is processed and stored by JotForm, and a copy is emailed to our team. Only authorized personnel of The Showroom Miami can access your request.
                 </p>
                 <p className="mb-4">
                   When you submit our Custom Builds estimate form, the request is processed by Netlify and saved in a Google Workspace spreadsheet that belongs to The Showroom Miami. The photos you attach are stored in private Cloudflare storage. Cloudflare Turnstile checks that the submission is not automated and may receive technical data from your browser. Only authorized personnel of The Showroom Miami can access your request and photos.
@@ -198,6 +204,7 @@ const PrivacyPolicy = () => {
                   <li>Call logs: retained for up to 12 months;</li>
                   <li>Custom Builds photos: retained for 12 months;</li>
                   <li>Custom Builds requests that do not become a service: retained for 24 months;</li>
+                  <li>Contact and exotic rental requests that do not become a service: retained for 24 months;</li>
                   <li>Financing applications: retained per lender/dealer partner requirements and our internal record-keeping needs.</li>
                 </ul>
               </div>
