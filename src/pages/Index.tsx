@@ -282,7 +282,7 @@ const Index = () => {
 
                 <JotformEmbed
                   formId={JOTFORM_FORMS.contact}
-                  title="Get In Touch"
+                  title="Send Us a Message"
                   initialHeight={860}
                   sentTitle="Message Sent Successfully!"
                   sentText="Thanks for contacting us. We'll get back to you shortly."
