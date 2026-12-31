@@ -114,7 +114,7 @@ test("(d) (e) (h) (m): RingCentral con 90 días y 12 meses, sin 'unrecorded line
   assert.match(TEXT, /Call recordings are retained on RingCentral's servers for 90 days, and call logs are retained for up to 12 months/);
   assert.match(TEXT, /Call recordings: retained on the servers of our telephony provider, RingCentral, for 90 days/);
   assert.doesNotMatch(TEXT, /unrecorded line/i);
-  assert.match(TEXT, /Last Updated: December 29, 2026/);
+  assert.match(TEXT, /Last Updated: December 30, 2026/);
   assert.match(SRC, /pendiente de la revisión del abogado \[SC\] y de la\s+\/\/ aprobación de Liza y de Hikashi/);
 });
 

@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
         <div className="max-w-4xl mx-auto">
           <div className="bg-black/50 backdrop-blur-sm border border-neon-purple/30 rounded-lg p-8 neon-border">
             <p className="text-sm text-neon-cyan mb-8 font-medium">
-              Effective Date: October 26, 2026 · Last Updated: December 29, 2026
+              Effective Date: October 26, 2026 · Last Updated: December 30, 2026
             </p>
 
             <div className="space-y-8 text-gray-300 leading-relaxed">
