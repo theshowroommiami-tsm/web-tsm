@@ -42,6 +42,13 @@
     "cambio": "Formularios de Contacto y Renta en Jotform, autorización de reparación y fotos para marketing."
   },
   {
+    "documento": "privacy-policy",
+    "version": "2026-12-31",
+    "fechaVisible": "2026-12-31",
+    "referencia": "PR que publica esta versión",
+    "cambio": "Custom Builds pasa a Jotform (secciones 2, 4 y 12); lo recibido con el formulario anterior sigue en Google Workspace y Cloudflare"
+  },
+  {
     "documento": "terms-of-service",
     "version": "2025-08-25",
     "fechaVisible": "2025-01-01",

@@ -23,7 +23,8 @@ Copia de cada versión publicada en showroommiami.com, para saber qué texto ace
 | 2026-07-27 | 2026-07-27 | 2026-10-26 | 2026-07-23 | Texto completo nuevo, con fecha visible del 23 de julio de 2026. | commit de6f59d | [PDF](privacy-policy/2026-07-27.pdf) · [texto](privacy-policy/2026-07-27.txt) |
 | 2026-10-26 | 2026-10-26 | 2026-11-02 | 2026-10-26 | Grabación de llamadas, plazos y medición con Google (anl-05). | commit f24cd61 | [PDF](privacy-policy/2026-10-26.pdf) · [texto](privacy-policy/2026-10-26.txt) |
 | 2026-11-02 | 2026-11-02 | 2026-12-30 | 2026-11-01 | Formulario de Custom Builds: datos, fotos y dónde se guardan. | commit 6a70ef6 | [PDF](privacy-policy/2026-11-02.pdf) · [texto](privacy-policy/2026-11-02.txt) |
-| 2026-12-30 | 2026-12-30 | vigente | 2026-12-30 | Formularios de Contacto y Renta en Jotform, autorización de reparación y fotos para marketing. | PR que publica esta versión | [PDF](privacy-policy/2026-12-30.pdf) · [texto](privacy-policy/2026-12-30.txt) |
+| 2026-12-30 | 2026-12-30 | 2026-12-31 | 2026-12-30 | Formularios de Contacto y Renta en Jotform, autorización de reparación y fotos para marketing. | PR que publica esta versión | [PDF](privacy-policy/2026-12-30.pdf) · [texto](privacy-policy/2026-12-30.txt) |
+| 2026-12-31 | 2026-12-31 | vigente | 2026-12-31 | Custom Builds pasa a Jotform (secciones 2, 4 y 12); lo recibido con el formulario anterior sigue en Google Workspace y Cloudflare | PR que publica esta versión | [PDF](privacy-policy/2026-12-31.pdf) · [texto](privacy-policy/2026-12-31.txt) |
 
 ## Terms and Conditions
 

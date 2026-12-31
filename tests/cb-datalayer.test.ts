@@ -194,7 +194,7 @@ test("generate_lead: lista de hasta 20, se descarta el más viejo; valor corrupt
 });
 
 // ---- código del flujo (anl-06 §3.5 g y h)
-const flowFiles = ["src/lib/cbDataLayer.ts", "src/lib/cbClient.ts", "src/lib/cbSubmit.ts", "src/lib/cbFloatingCall.ts", "src/components/custom-builds/EstimateForm.tsx", "src/pages/CustomBuilds.tsx"];
+const flowFiles = ["src/lib/cbDataLayer.ts", "src/lib/cbClient.ts", "src/lib/cbSubmit.ts", "src/lib/cbFloatingCall.ts", "src/components/custom-builds/EstimateForm.tsx", "src/components/custom-builds/EstimateRequest.tsx", "src/components/JotformEmbed.tsx", "src/pages/CustomBuilds.tsx"];
 const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 
 test("código del flujo: sin gtag(, gtag/js ni googleadservices; lead_id y folio no van a la URL", () => {
@@ -210,6 +210,22 @@ test("EstimateForm: generate_lead sale solo desde runSubmit (que lo prueba con d
   assert.equal((src.match(/trackGenerateLead/g) ?? []).length, 2); // el import y la dependencia que se le pasa a runSubmit
   assert.match(src, /runSubmit\(/);
   assert.doesNotMatch(src, /trackGenerateLead\(/);
+});
+
+test("EstimateRequest: generate_lead sale solo cuando Jotform confirma el envío y con un identificador al azar", () => {
+  const src = read("src/components/custom-builds/EstimateRequest.tsx");
+  assert.equal((src.match(/trackGenerateLead\(/g) ?? []).length, 1);
+  assert.match(src, /onSent=\{\(\) => trackGenerateLead\(\(leadId\.current \?\?= crypto\.randomUUID\(\)\), true\)\}/);
+  const embed = read("src/components/JotformEmbed.tsx");
+  assert.equal((embed.match(/notifySent\.current\?\.\(\)/g) ?? []).length, 1);
+  assert.match(embed, /if \(jotformSubmitted\(e\.origin, e\.data, formId\)\) \{\s*notifySent\.current/);
+});
+
+test("CustomBuilds: la sección #estimate conserva su encabezado y ya no dibuja el formulario anterior", async () => {
+  const html = await renderCustomBuildsHtml();
+  assert.match(html, /<section id="estimate"[^>]*aria-labelledby="estimate-heading"/);
+  assert.match(html, /<h2 id="estimate-heading" tabindex="-1" class="sr-only">Request a Custom Build Estimate<\/h2>/i);
+  assert.doesNotMatch(html, /cb-nombre|Turnstile/);
 });
 
 // Los botones se leen del HTML que renderiza la página de verdad (renderToString), no de su código fuente.

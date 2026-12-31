@@ -31,7 +31,7 @@ test("2.1 (§12): GA4 mide el clic del botón de estimado y que se envió una so
   assert.match(s12, /Google Signals is turned off/);
   // la frase sobre la medición vale solo para la medición: no dice que Google no recibe nada
   assert.match(s12, /Google Analytics and Google Ads do not receive what you type into our forms or the photos you attach/);
-  assert.match(s12, /requests sent through our Custom Builds form are saved in Google Workspace, as described in Section 4/);
+  assert.match(s12, /requests sent through our previous Custom Builds form are saved in Google Workspace, as described in Section 4/);
   assert.doesNotMatch(s12, /Google (does|will) not receive (any|anything)|no information .* Google/i);
 });
 
@@ -55,10 +55,10 @@ test("2.2 (§12): una solicitud de Custom Builds y una autorización firmada se 
 test("(l) 2.5 (§4): nombra a Cloudflare y a Google Workspace, y a Netlify con su función", () => {
   const s4 = section("4. How We Share Your Information", "5. Text Message (SMS) Communications");
   assert.match(s4, /Google \(Google Analytics, Google Ads, Google Tag Manager, and Google Workspace\)/);
-  assert.match(s4, /Cloudflare, for the security check \(Turnstile\) on our Custom Builds form and for the private storage of the photos you attach to it/);
-  assert.match(s4, /Netlify, for hosting our website and processing our Custom Builds form/);
+  assert.match(s4, /Cloudflare, for the private storage of the photos attached to our previous Custom Builds form/);
+  assert.match(s4, /Netlify, for hosting our website;/);
   assert.match(s4, /RingCentral, our telephony provider/);
-  assert.match(s4, /JotForm, for our repair authorization form, contact form, exotic rental request form, and financing application form/);
+  assert.match(s4, /JotForm, for our repair authorization form, contact form, exotic rental request form, Custom Builds estimate form, and financing application form/);
 });
 
 test("(k) 2.7: Custom Builds cubre qué se recoge, para qué, dónde se guarda, quién accede, fotos y los plazos de 12 y 24 meses", () => {
@@ -72,15 +72,17 @@ test("(k) 2.7: Custom Builds cubre qué se recoge, para qué, dónde se guarda, 
   for (const dato of ["make, model, and year", "city or ZIP code", "description of your project", "approximate budget and timeline", "up to 3 photos"]) {
     assert.ok(s2.includes(dato), dato);
   }
-  assert.match(s2, /campaign \(UTM\) parameters, the type and value of the Google click identifier \(gclid, gbraid, or wbraid\), the page you landed on, and the website that referred you/);
+  assert.match(s2, /campaign \(UTM\) parameters, the type and value of the Google click identifier \(gclid, gbraid, or wbraid\), and the page you landed on\./);
+  assert.doesNotMatch(s2, /website that referred you/); // el formulario de Jotform no lo recibe
   // para qué
   assert.match(s2, /respond to your request and to follow up with you about it/);
   // fotos: pueden mostrar placas, direcciones o personas; se pide no subir documentos ni datos de terceros
   assert.match(s2, /Photos can show license plates, addresses, or people; please do not upload documents or other people's personal information/);
   // dónde se guarda y quién accede
-  assert.match(s4, /processed by Netlify and saved in a Google Workspace spreadsheet that belongs to The Showroom Miami/);
-  assert.match(s4, /photos you attach are stored in private Cloudflare storage/);
-  assert.match(s4, /Cloudflare Turnstile checks that the submission is not automated and may receive technical data from your browser/);
+  assert.match(s4, /or our Custom Builds estimate form, the request, including any photos you attach, is processed and stored by JotForm/);
+  // lo recibido con el formulario anterior sigue guardado hasta cumplir su plazo
+  assert.match(s4, /Requests sent through our previous Custom Builds form are saved in a Google Workspace spreadsheet that belongs to The Showroom Miami, and their photos are stored in private Cloudflare storage/);
+  assert.doesNotMatch(TEXT, /Turnstile/);
   assert.match(s4, /Only authorized personnel of The Showroom Miami can access your request and photos/);
   assert.match(s4, /Google acts as our service provider for that storage/);
   // conservación
@@ -114,7 +116,7 @@ test("(d) (e) (h) (m): RingCentral con 90 días y 12 meses, sin 'unrecorded line
   assert.match(TEXT, /Call recordings are retained on RingCentral's servers for 90 days, and call logs are retained for up to 12 months/);
   assert.match(TEXT, /Call recordings: retained on the servers of our telephony provider, RingCentral, for 90 days/);
   assert.doesNotMatch(TEXT, /unrecorded line/i);
-  assert.match(TEXT, /Last Updated: December 30, 2026/);
+  assert.match(TEXT, /Last Updated: December 31, 2026/);
   assert.match(SRC, /pendiente de la revisión del abogado \[SC\] y de la\s+\/\/ aprobación de Liza y de Hikashi/);
 });
 
