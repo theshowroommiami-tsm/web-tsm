@@ -59,7 +59,7 @@ const PrivacyPolicy = () => {
                   <li><strong className="text-white">Vehicle and service information:</strong> vehicle make/model/VIN, damage photos, repair estimates, custom build specifications, wrap/tint job details, rental agreements, and vehicle condition checklists (photo/video documentation at pickup and return).</li>
                   <li><strong className="text-white">Insurance information:</strong> insurance carrier, policy number, claim number, and adjuster contact details, submitted in connection with collision repair services.</li>
                   <li><strong className="text-white">Financial and financing information:</strong> information submitted through financing or credit applications, which may be shared with third-party lenders, dealerships, or financial institutions for the purpose of evaluating financing options. We do not store full financial account numbers on our own systems; these are submitted directly to our lending and dealer partners where applicable.</li>
-                  <li><strong className="text-white">Driver's license and identification:</strong> required for towing dispatch verification, rental agreements, and certain financing applications.</li>
+                  <li><strong className="text-white">Driver's license and identification:</strong> required for towing dispatch verification, repair authorizations, rental agreements, and certain financing applications.</li>
                   <li><strong className="text-white">Communications:</strong> records of calls, texts, emails, and form submissions, including call recordings where applicable (see Section 6).</li>
                   <li><strong className="text-white">Technical information:</strong> IP address, browser type, device information, and cookies collected through our website and analytics tools.</li>
                 </ul>
@@ -68,6 +68,12 @@ const PrivacyPolicy = () => {
                 </p>
                 <p className="mt-4">
                   <strong className="text-white">Contact and exotic rental requests.</strong> If you submit our contact form, we collect your name, phone number, email address, the service you need, and your message. If you submit our exotic rental request form, we collect your name, phone number, email address, the vehicle you prefer, your rental dates, your delivery or pickup location, and any special requests. Both forms also record whether you agreed to receive text messages and where your visit came from: campaign (UTM) parameters, the type and value of the Google click identifier (gclid, gbraid, or wbraid), and the page you landed on. We use this information to respond to your request and to follow up with you about it, and our team is notified of each request by email. These forms do not ask for your driver's license; for a rental, we ask for it when we confirm the booking.
+                </p>
+                <p className="mt-4">
+                  <strong className="text-white">Repair authorization requests.</strong> If you complete our repair authorization form, we collect your name, phone number, email address, and street address; your vehicle's details, including VIN, license plate, and mileage; a description and photos of the damage; photos of your driver's license and vehicle registration; your insurance company and claim number; the pick-up address if you need a tow; the name, phone number, and relationship of an alternate contact; and your electronic signature. We use this information to document and carry out the repair and to coordinate it with your insurance company.
+                </p>
+                <p className="mt-4">
+                  <strong className="text-white">Photos for marketing.</strong> If you authorize a repair with us, you allow The Showroom Miami to use photos of your vehicle and of our work on it, including photos you send us, on our website, on social media, and in our advertising. We only publish photos in which the license plate and the VIN are not visible, and we do not publish your name, contact information, or documents with them. You can withdraw this permission at any time by emailing us at the address listed in Section 13; we will stop using the photos and remove them from our website and social media accounts.
                 </p>
               </div>
 
@@ -84,6 +90,7 @@ const PrivacyPolicy = () => {
                   <li>Process payments;</li>
                   <li>Verify identity and eligibility for rentals and financed transactions;</li>
                   <li>Maintain service records, condition documentation, and warranty history;</li>
+                  <li>Show our work in our marketing, as described under "Photos for marketing" in Section 2;</li>
                   <li>Comply with legal, insurance, and regulatory obligations;</li>
                   <li>Improve our website and services through aggregated analytics.</li>
                 </ul>
