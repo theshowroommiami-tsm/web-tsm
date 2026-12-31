@@ -1,0 +1,72 @@
+[
+  {
+    "documento": "privacy-policy",
+    "version": "2025-08-25",
+    "fechaVisible": "2025-07-31",
+    "referencia": "commit e5a31ef",
+    "cambio": "Primera versión."
+  },
+  {
+    "documento": "privacy-policy",
+    "version": "2025-11-17",
+    "fechaVisible": null,
+    "referencia": "commit e3af9a0",
+    "cambio": "Suma el consentimiento de mensajes de texto (SMS)."
+  },
+  {
+    "documento": "privacy-policy",
+    "version": "2026-07-27",
+    "fechaVisible": "2026-07-23",
+    "referencia": "commit de6f59d",
+    "cambio": "Texto completo nuevo, con fecha visible del 23 de julio de 2026."
+  },
+  {
+    "documento": "privacy-policy",
+    "version": "2026-10-26",
+    "fechaVisible": "2026-10-26",
+    "referencia": "commit f24cd61",
+    "cambio": "Grabación de llamadas, plazos y medición con Google (anl-05)."
+  },
+  {
+    "documento": "privacy-policy",
+    "version": "2026-11-02",
+    "fechaVisible": "2026-11-01",
+    "referencia": "commit 6a70ef6",
+    "cambio": "Formulario de Custom Builds: datos, fotos y dónde se guardan."
+  },
+  {
+    "documento": "privacy-policy",
+    "version": "2026-12-30",
+    "fechaVisible": "2026-12-30",
+    "referencia": "PR que publica esta versión",
+    "cambio": "Formularios de Contacto y Renta en Jotform, autorización de reparación y fotos para marketing."
+  },
+  {
+    "documento": "terms-of-service",
+    "version": "2025-08-25",
+    "fechaVisible": "2025-01-01",
+    "referencia": "commit e5a31ef",
+    "cambio": "Primera versión."
+  },
+  {
+    "documento": "terms-of-service",
+    "version": "2025-11-17",
+    "fechaVisible": "2025-11-17",
+    "referencia": "commit 7fcce09",
+    "cambio": "Texto completo nuevo, con la sección de mensajes de texto (SMS)."
+  },
+  {
+    "documento": "terms-of-service",
+    "version": "2025-11-26",
+    "fechaVisible": "2025-11-17",
+    "referencia": "commit 3490e70",
+    "cambio": "Mensajes de texto: consentimiento solo por formulario del sitio, ayuda y avisos estándar."
+  },
+  {
+    "documento": "terms-of-service",
+    "version": "2025-12-02",
+    "fechaVisible": "2025-11-17",
+    "referencia": "commit 54da7b5",
+    "cambio": "Mensajes de texto: cambia los tipos de mensaje (inspección y confirmación en lugar de seguimiento)."
+  }
+]

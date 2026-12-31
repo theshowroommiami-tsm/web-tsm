@@ -12,7 +12,8 @@
     "build:prerender": "node prerender",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test \"tests/*.test.ts\""
+    "test": "node --test \"tests/*.test.ts\"",
+    "legal:archivar": "node scripts/legal.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
