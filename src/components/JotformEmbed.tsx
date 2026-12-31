@@ -11,20 +11,27 @@ interface JotformEmbedProps {
   /** Confirmación del sitio: reemplaza la página de gracias de Jotform, que no se lee sobre fondo oscuro. */
   sentTitle: string;
   sentText: string;
+  /** Jotform confirmó que recibió el envío. */
+  onSent?: () => void;
 }
 
 /** Formulario de Jotform embebido. Se carga en el navegador, no en el prerender: necesita la atribución guardada. */
-const JotformEmbed = ({ formId, title, initialHeight, sentTitle, sentText }: JotformEmbedProps) => {
+const JotformEmbed = ({ formId, title, initialHeight, sentTitle, sentText, onSent }: JotformEmbedProps) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [src, setSrc] = useState<string>();
   const [height, setHeight] = useState(initialHeight);
   const [sent, setSent] = useState(false);
   const confirmation = useRef<HTMLDivElement>(null);
+  const notifySent = useRef(onSent);
+  notifySent.current = onSent;
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow) return;
-      if (jotformSubmitted(e.origin, e.data, formId)) return setSent(true);
+      if (jotformSubmitted(e.origin, e.data, formId)) {
+        notifySent.current?.();
+        return setSent(true);
+      }
       const next = jotformHeight(e.origin, e.data, formId);
       if (next) setHeight(next);
     };

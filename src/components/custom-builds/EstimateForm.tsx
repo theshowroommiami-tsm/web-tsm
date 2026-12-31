@@ -17,9 +17,7 @@ import {
   LOADING_FOLD_MS, canSubmit, createBusyCounter, draftOf, photoFocusTarget, prepareFiles, runSubmit, sessionOf, turnstileSizeFor, type SubmitSession,
 } from "@/lib/cbSubmit";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/config/business";
-
-export const ESTIMATE_SECTION_ID = "estimate";
-export const ESTIMATE_HEADING_ID = "estimate-heading";
+import { ESTIMATE_HEADING_ID, ESTIMATE_SECTION_ID } from "@/lib/cbAnchor";
 
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -46,16 +44,6 @@ const PAIR = "grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2";
 // enfocado no quede bajo la barra fija de arriba (~97 px) ni bajo el botón CALL NOW de abajo (~80 px).
 const inputCls =
   "w-full min-h-11 text-base scroll-mt-32 scroll-mb-28 rounded-md border border-neon-purple/40 bg-background px-3 py-2 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-neon-cyan";
-
-/** Ancla interceptada: scroll al formulario y foco en su encabezado, sin tocar el historial. */
-export function goToEstimate(e: React.MouseEvent) {
-  e.preventDefault();
-  const section = document.getElementById(ESTIMATE_SECTION_ID);
-  if (!section) return;
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  document.getElementById(ESTIMATE_HEADING_ID)?.focus({ preventScroll: true });
-}
 
 const FieldWrap = ({ k, label, required, error, children }: { k: string; label: string; required?: boolean; error?: string; children: React.ReactNode }) => (
   <div>

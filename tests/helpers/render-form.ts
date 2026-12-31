@@ -74,7 +74,7 @@ export const html = renderToString(React.createElement(StaticRouter, { location:
 
 /**
  * Los anclajes hacia #estimate de la página /custom-builds tal como React los crea al renderizar: su data-cta-location y su
- * manejador onClick, junto con el goToEstimate del propio EstimateForm (para comparar por identidad).
+ * manejador onClick, junto con el goToEstimate de cbAnchor (para comparar por identidad).
  */
 export async function renderCustomBuildsAnchors(siteKey = "1x00000000000000000000AA"): Promise<{
   anchors: { cta: unknown; onClick: unknown }[]; goToEstimate: unknown;
@@ -83,7 +83,7 @@ export async function renderCustomBuildsAnchors(siteKey = "1x0000000000000000000
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import CustomBuilds from "@/pages/CustomBuilds";
-import { goToEstimate } from "@/components/custom-builds/EstimateForm";
+import { goToEstimate } from "@/lib/cbAnchor";
 import { estimateAnchors } from "react/jsx-runtime";
 renderToString(React.createElement(StaticRouter, { location: "/custom-builds" }, React.createElement(CustomBuilds)));
 export const anchors = estimateAnchors.map((p) => ({ cta: p["data-cta-location"], onClick: p.onClick }));

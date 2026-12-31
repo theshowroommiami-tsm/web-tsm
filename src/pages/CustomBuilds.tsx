@@ -11,7 +11,8 @@ import FloatingCallButton from "@/components/FloatingCallButton";
 import SolutionSection from "@/components/conversion/SolutionSection";
 import SocialProof from "@/components/conversion/SocialProof";
 import FAQSection from "@/components/conversion/FAQSection";
-import EstimateForm, { ESTIMATE_SECTION_ID, goToEstimate } from "@/components/custom-builds/EstimateForm";
+import EstimateRequest from "@/components/custom-builds/EstimateRequest";
+import { ESTIMATE_SECTION_ID, goToEstimate } from "@/lib/cbAnchor";
 import { MOBILE_QUERY, hideFloatingCall, watchInView } from "@/lib/cbFloatingCall";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/config/business";
 
@@ -217,7 +218,7 @@ const CustomBuilds = () => {
                   </div>
                 </div>
 
-                <EstimateForm className="lg:col-start-2 lg:row-start-1 lg:row-span-2" />
+                <EstimateRequest className="lg:col-start-2 lg:row-start-1 lg:row-span-2" />
               </div>
             </div>
           </section>
