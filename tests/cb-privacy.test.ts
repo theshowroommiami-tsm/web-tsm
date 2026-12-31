@@ -58,7 +58,7 @@ test("(l) 2.5 (§4): nombra a Cloudflare y a Google Workspace, y a Netlify con s
   assert.match(s4, /Cloudflare, for the security check \(Turnstile\) on our Custom Builds form and for the private storage of the photos you attach to it/);
   assert.match(s4, /Netlify, for hosting our website and processing our Custom Builds form/);
   assert.match(s4, /RingCentral, our telephony provider/);
-  assert.match(s4, /JotForm, for our repair authorization form/);
+  assert.match(s4, /JotForm, for our repair authorization form, contact form, exotic rental request form, and financing application form/);
 });
 
 test("(k) 2.7: Custom Builds cubre qué se recoge, para qué, dónde se guarda, quién accede, fotos y los plazos de 12 y 24 meses", () => {
@@ -114,7 +114,7 @@ test("(d) (e) (h) (m): RingCentral con 90 días y 12 meses, sin 'unrecorded line
   assert.match(TEXT, /Call recordings are retained on RingCentral's servers for 90 days, and call logs are retained for up to 12 months/);
   assert.match(TEXT, /Call recordings: retained on the servers of our telephony provider, RingCentral, for 90 days/);
   assert.doesNotMatch(TEXT, /unrecorded line/i);
-  assert.match(TEXT, /Last Updated: November 1, 2026/);
+  assert.match(TEXT, /Last Updated: December 30, 2026/);
   assert.match(SRC, /pendiente de la revisión del abogado \[SC\] y de la\s+\/\/ aprobación de Liza y de Hikashi/);
 });
 
