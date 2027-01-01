@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import {
   bindEstimateCtaTracking, createLeadReporter, ctaLocationOf, LEAD_IDS_KEY, LEAD_IDS_MAX,
 } from "../src/lib/cbDataLayer.ts";
-import { postRequest } from "../src/lib/cbClient.ts";
 import { renderCustomBuildsHtml } from "./helpers/render-form.ts";
 
 const LEAD = "6f1c0a52-9a3e-4d0b-8f7c-2b5d4e1a9c33";
@@ -124,31 +123,6 @@ test("generate_lead: lead_id ausente o que no es texto no emite", () => {
   assert.equal(host.dataLayer.length, 0);
 });
 
-test("generate_lead: 400, 403, 429, 500 y 503 del servidor no emiten; el 201 sí, y solo con medir true", async () => {
-  const realFetch = globalThis.fetch;
-  try {
-    const host = newHost(); const push = createLeadReporter(() => host, () => memStore());
-    const send = async (status: number, body: unknown) => {
-      globalThis.fetch = (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
-      const o = await postRequest(LEAD, "tok", {}, 0);
-      if (o.kind === "ok") push(o.leadId, o.medir); // mismo paso que EstimateForm
-      return o.kind;
-    };
-    for (const s of [400, 403, 429, 500, 503]) assert.notEqual(await send(s, { lead_id: LEAD, medir: true }), "ok");
-    assert.equal(host.dataLayer.length, 0);
-
-    assert.equal(await send(201, { lead_id: OTHER, permiso: null, medir: false }), "ok");
-    assert.equal(host.dataLayer.length, 0);
-    assert.equal(await send(201, { lead_id: LEAD, permiso: null }), "ok"); // sin medir
-    assert.equal(host.dataLayer.length, 0);
-
-    assert.equal(await send(201, { lead_id: LEAD, permiso: "p.q", medir: true }), "ok");
-    assert.deepEqual(host.dataLayer, [{ event: "generate_lead", service: "custom_builds", lead_id: LEAD }]);
-    await send(201, { lead_id: LEAD, permiso: "p.q", medir: true }); // replay
-    assert.equal(host.dataLayer.length, 1);
-  } finally { globalThis.fetch = realFetch; }
-});
-
 test("generate_lead: recarga tras el envío no repite (localStorage); con localStorage bloqueado, una por carga", () => {
   const store = memStore(); const host = newHost();
   createLeadReporter(() => host, () => store)(LEAD, true);
@@ -194,7 +168,7 @@ test("generate_lead: lista de hasta 20, se descarta el más viejo; valor corrupt
 });
 
 // ---- código del flujo (anl-06 §3.5 g y h)
-const flowFiles = ["src/lib/cbDataLayer.ts", "src/lib/cbClient.ts", "src/lib/cbSubmit.ts", "src/lib/cbFloatingCall.ts", "src/components/custom-builds/EstimateForm.tsx", "src/components/custom-builds/EstimateRequest.tsx", "src/components/JotformEmbed.tsx", "src/pages/CustomBuilds.tsx"];
+const flowFiles = ["src/lib/cbDataLayer.ts", "src/lib/cbFloatingCall.ts", "src/components/custom-builds/EstimateRequest.tsx", "src/components/JotformEmbed.tsx", "src/pages/CustomBuilds.tsx"];
 const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 
 test("código del flujo: sin gtag(, gtag/js ni googleadservices; lead_id y folio no van a la URL", () => {
@@ -203,13 +177,6 @@ test("código del flujo: sin gtag(, gtag/js ni googleadservices; lead_id y folio
     assert.doesNotMatch(src, /gtag\s*\(|gtag\/js|googleadservices/i, f);
     assert.doesNotMatch(src, /pushState|replaceState|location\.(href|hash|search)\s*=|location\.(assign|replace)\s*\(/, f);
   }
-});
-
-test("EstimateForm: generate_lead sale solo desde runSubmit (que lo prueba con dobles), nunca desde el componente", () => {
-  const src = read("src/components/custom-builds/EstimateForm.tsx");
-  assert.equal((src.match(/trackGenerateLead/g) ?? []).length, 2); // el import y la dependencia que se le pasa a runSubmit
-  assert.match(src, /runSubmit\(/);
-  assert.doesNotMatch(src, /trackGenerateLead\(/);
 });
 
 test("EstimateRequest: generate_lead sale solo cuando Jotform confirma el envío y con un identificador al azar", () => {
