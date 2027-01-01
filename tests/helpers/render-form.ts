@@ -23,7 +23,7 @@ export const jsxs = spy(real.jsxs);
 `;
 
 /** Empaqueta `body` (código TypeScript que exporta lo que la prueba lee) con los alias del proyecto y devuelve el módulo. */
-async function bundleModule(body: string, siteKey: string, spyJsx = false): Promise<Record<string, unknown>> {
+async function bundleModule(body: string, spyJsx = false): Promise<Record<string, unknown>> {
   const out = await build({
     stdin: { contents: body, resolveDir: ROOT, loader: "ts" },
     bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "silent",
@@ -36,7 +36,6 @@ async function bundleModule(body: string, siteKey: string, spyJsx = false): Prom
       },
     }] : [],
     loader: { ".png": "dataurl", ".jpg": "dataurl", ".svg": "dataurl", ".webp": "dataurl", ".css": "empty" },
-    define: { "import.meta.env.VITE_TURNSTILE_SITE_KEY": JSON.stringify(siteKey) },
     banner: { js: `import { createRequire as __cr } from "node:module"; const require = __cr(${JSON.stringify(pathToFileURL(`${ROOT}/x.js`).href)});` },
   });
   const code = out.outputFiles[0].text;
@@ -44,39 +43,24 @@ async function bundleModule(body: string, siteKey: string, spyJsx = false): Prom
 }
 
 /** Empaqueta `body` (código TypeScript que exporta `html`) con los alias del proyecto y devuelve ese `html`. */
-async function bundleHtml(body: string, siteKey: string): Promise<string> {
-  return (await bundleModule(body, siteKey)).html as string;
-}
-
-export async function renderEstimateFormHtml(siteKey = "1x00000000000000000000AA"): Promise<string> {
-  return bundleHtml(`import React from "react";
-import { renderToString } from "react-dom/server";
-import EstimateForm from "@/components/custom-builds/EstimateForm";
-export const html = renderToString(React.createElement(EstimateForm));`, siteKey);
-}
-
-/** El aviso previo a la hidratación, en el estado dado (ready = false es el HTML del servidor; true, la página ya hidratada). */
-export async function renderLoadingNoticeHtml(ready: boolean, siteKey = "1x00000000000000000000AA"): Promise<string> {
-  return bundleHtml(`import React from "react";
-import { renderToString } from "react-dom/server";
-import { LoadingNotice } from "@/components/custom-builds/EstimateForm";
-export const html = renderToString(React.createElement(LoadingNotice, { ready: ${ready} }));`, siteKey);
+async function bundleHtml(body: string): Promise<string> {
+  return (await bundleModule(body)).html as string;
 }
 
 /** La página /custom-builds completa, como la prerenderiza el build. */
-export async function renderCustomBuildsHtml(siteKey = "1x00000000000000000000AA"): Promise<string> {
+export async function renderCustomBuildsHtml(): Promise<string> {
   return bundleHtml(`import React from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import CustomBuilds from "@/pages/CustomBuilds";
-export const html = renderToString(React.createElement(StaticRouter, { location: "/custom-builds" }, React.createElement(CustomBuilds)));`, siteKey);
+export const html = renderToString(React.createElement(StaticRouter, { location: "/custom-builds" }, React.createElement(CustomBuilds)));`);
 }
 
 /**
  * Los anclajes hacia #estimate de la página /custom-builds tal como React los crea al renderizar: su data-cta-location y su
  * manejador onClick, junto con el goToEstimate de cbAnchor (para comparar por identidad).
  */
-export async function renderCustomBuildsAnchors(siteKey = "1x00000000000000000000AA"): Promise<{
+export async function renderCustomBuildsAnchors(): Promise<{
   anchors: { cta: unknown; onClick: unknown }[]; goToEstimate: unknown;
 }> {
   const mod = await bundleModule(`import React from "react";
@@ -87,6 +71,6 @@ import { goToEstimate } from "@/lib/cbAnchor";
 import { estimateAnchors } from "react/jsx-runtime";
 renderToString(React.createElement(StaticRouter, { location: "/custom-builds" }, React.createElement(CustomBuilds)));
 export const anchors = estimateAnchors.map((p) => ({ cta: p["data-cta-location"], onClick: p.onClick }));
-export { goToEstimate };`, siteKey, true);
+export { goToEstimate };`, true);
   return { anchors: mod.anchors as { cta: unknown; onClick: unknown }[], goToEstimate: mod.goToEstimate };
 }

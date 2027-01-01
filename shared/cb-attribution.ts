@@ -1,5 +1,12 @@
-// Atribución de Custom Builds (alcance 6). Funciones puras; el almacenamiento se inyecta.
-import { CLICK_ID_TYPES, MAX_LEN, ORIGINS } from "./cb-schema.ts";
+// Origen de la visita para los formularios del sitio. Funciones puras; el almacenamiento se inyecta.
+
+export const ORIGINS = ["google_ads", "utm", "referral", "unknown"] as const;
+export const CLICK_ID_TYPES = ["gclid", "gbraid", "wbraid"] as const;
+/** Largo máximo de cada campo de texto. */
+export const MAX_LEN = {
+  utm_source: 120, utm_medium: 120, utm_campaign: 160, utm_term: 160, utm_content: 160,
+  click_id: 200, aterrizaje: 300, referrer: 200,
+} as const;
 
 export const ATTRIBUTION_KEY = "tsm_cb_attribution";
 export const ATTRIBUTION_TTL_MS = 90 * 24 * 60 * 60 * 1000;
@@ -10,13 +17,6 @@ export type Attribution = {
   click_id_tipo?: "gclid" | "gbraid" | "wbraid"; click_id?: string;
   aterrizaje?: string; referrer?: string;
 };
-
-/**
- * Los campos del envío que salen de la atribución (no los escribe el usuario): en MAX_LEN, desde "origen" hasta el
- * final. Si el contrato suma un campo del usuario, va ANTES de "origen"; la prueba fija la lista literal.
- */
-const SCHEMA_KEYS = Object.keys(MAX_LEN);
-export const ATTRIBUTION_FIELDS: readonly string[] = SCHEMA_KEYS.slice(SCHEMA_KEYS.indexOf("origen"));
 
 export type StoredAttribution = { savedAt: number; data: Attribution };
 
@@ -67,7 +67,7 @@ const TEXT_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_
  * Reconstruye una atribución desde algo leído del almacenamiento: solo claves conocidas, textos dentro de MAX_LEN,
  * origen y tipo de click_id de sus listas, y el origen respaldado por su evidencia (google_ads con click_id y su
  * tipo, utm con alguna UTM, referral con referrer). Si algo no cumple devuelve null: una atribución guardada
- * (vieja, manipulada o de otra versión) nunca puede invalidar el envío de una solicitud.
+ * (vieja, manipulada o de otra versión) nunca llega al formulario.
  */
 export function sanitizeAttribution(raw: unknown): Attribution | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
